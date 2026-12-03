@@ -4,11 +4,11 @@
 
 ## 1. Ba lớp
 
-| Lớp | Gán | Không gán |
-|---|---|---|
-| `car` | Xe con chở người: sedan, hatchback, SUV, crossover, minivan, **pickup** (kể cả có giá nóc hoặc thùng chở đồ), taxi, xe cảnh sát, van chở người có cửa kính dọc thân | Xe golf, xe máy, ATV |
-| `truck` | Xe chở hàng hoặc chuyên dụng: xe tải thùng kín hoặc thùng hở, đầu kéo (có hoặc không có thùng), box truck, van giao hàng thân kín không cửa kính bên, pickup đã lắp thùng chuyên dụng cao hơn cabin, xe rác, xe cứu hỏa, xe bồn | Xe buýt, rơ-moóc đứng riêng |
-| `pedestrian` | Người đang đứng, đi, chạy hoặc ngồi ở ngoài xe: trên vỉa hè, lòng đường, vạch qua đường. Người đang **dắt** xe đạp. Người đẩy xe nôi | Người ngồi trong xe, người đang đạp xe hoặc đi xe máy, tượng, người trên biển quảng cáo |
+| Lớp          | Gán                                                                                                                                                                                                                             | Không gán                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `car`        | Xe con chở người: sedan, hatchback, SUV, crossover, minivan, **pickup** (kể cả có giá nóc hoặc thùng chở đồ), taxi, xe cảnh sát, van chở người có cửa kính dọc thân                                                             | Xe golf, xe máy, ATV                                                                    |
+| `truck`      | Xe chở hàng hoặc chuyên dụng: xe tải thùng kín hoặc thùng hở, đầu kéo (có hoặc không có thùng), box truck, van giao hàng thân kín không cửa kính bên, pickup đã lắp thùng chuyên dụng cao hơn cabin, xe rác, xe cứu hỏa, xe bồn | Xe buýt, rơ-moóc đứng riêng                                                             |
+| `pedestrian` | Người đang đứng, đi, chạy hoặc ngồi ở ngoài xe: trên vỉa hè, lòng đường, vạch qua đường. Người đang **dắt** xe đạp. Người đẩy xe nôi                                                                                            | Người ngồi trong xe, người đang đạp xe hoặc đi xe máy, tượng, người trên biển quảng cáo |
 
 **Bỏ hẳn:** xe buýt, xe đạp, xe máy, đèn giao thông, biển báo, rơ-moóc, và nắp capo của xe đang ghi hình (dải sát đáy ảnh có chữ màu xanh).
 
@@ -23,30 +23,30 @@
 
 ## 3. Trường hợp khó
 
-| Tình huống | Cách xử lý |
-|---|---|
-| **Bị che một phần** | Còn nhận ra lớp thì gán, box chỉ ôm phần thấy |
-| **Bị che gần hết** (chỉ thấy một mảng nóc, một bánh) | Bỏ nếu không chắc đó là vật gì nếu chỉ nhìn ảnh này |
-| **Vật bị cột đèn hoặc cây chia đôi** | Một box bao cả hai phần nhìn thấy |
-| **Dãy xe đỗ chồng nhau** | Gán từng xe còn phân biệt được và cao ≥ 16 px. Phần xa hòa thành một khối thì bỏ khối đó |
-| **Xe đỗ, xe làn ngược chiều, xe trong bãi** | Vẫn gán. Lớp không phụ thuộc xe có chạy hay không |
-| **Xe cắt ở mép ảnh** | Gán nếu còn nhận ra lớp. Mảnh nhỏ không rõ thì bỏ |
-| **Xe kéo rơ-moóc** | Box chỉ ôm xe kéo. Rơ-moóc không gán, kể cả khi nó to hơn xe |
-| **Rơ-moóc che xe kéo** (nhìn từ sau chỉ thấy khung lưới, thùng kéo) | Không gán rơ-moóc. Chỉ gán xe kéo nếu thấy đủ để nhận ra lớp |
-| **Xe được chở trên xe khác** | Chỉ gán xe chở (`truck`) |
-| **Pickup hay truck?** | Thùng thấp chuẩn của pickup, kể cả có giá → `car`. Thùng chuyên dụng, hộp dụng cụ cao, thùng kín lắp thêm → `truck` |
-| **Van** | Có kính dọc thân hoặc kiểu gia đình → `car`. Thân kín chở hàng → `truck`. Chỉ thấy đuôi, không rõ → `car` |
-| **Xe buýt, xe shuttle cỡ lớn** | Bỏ. Không đổi thành `truck` |
-| **Xe quá xa** | Chỉ xét chiều cao ≥ 16 px. Đạt ngưỡng nhưng chỉ là chấm tối không rõ hình xe → bỏ |
-| **Ngược sáng, bóng râm đậm** | Phóng to. Gán nếu thấy rõ hình dạng hoặc cặp đèn hậu đủ để biết là xe |
-| **Ảnh phản chiếu trên kính lái** (hình mờ giữa phía dưới ảnh) | Bỏ |
-| **Bóng phản chiếu trên capo hoặc cửa kính** | Bỏ |
-| **Người sau cột, sau xe** | Gán phần thấy nếu thấy được thân người, không chỉ một bàn chân |
-| **Nhóm người đi sát nhau** | Mỗi người một box nếu tách được. Box được phép chồng nhau |
-| **Người đứng cạnh xe đạp** | Đứng hoặc dắt → `pedestrian`. Đang ngồi trên yên → bỏ |
-| **Người mang đồ, balo, dù** | Box ôm người và đồ mang sát người. Dù che đầu thì không kéo box theo mép dù |
-| **Ảnh không có vật nào** | Không vẽ gì, vẫn đánh dấu **Đã duyệt** |
-| **Ảnh gần như giống nhau** (xe đứng chờ đèn đỏ) | Gán đầy đủ và **nhất quán** giữa các ảnh |
+| Tình huống                                                          | Cách xử lý                                                                                                          |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Bị che một phần**                                                 | Còn nhận ra lớp thì gán, box chỉ ôm phần thấy                                                                       |
+| **Bị che gần hết** (chỉ thấy một mảng nóc, một bánh)                | Bỏ nếu không chắc đó là vật gì nếu chỉ nhìn ảnh này                                                                 |
+| **Vật bị cột đèn hoặc cây chia đôi**                                | Một box bao cả hai phần nhìn thấy                                                                                   |
+| **Dãy xe đỗ chồng nhau**                                            | Gán từng xe còn phân biệt được và cao ≥ 16 px. Phần xa hòa thành một khối thì bỏ khối đó                            |
+| **Xe đỗ, xe làn ngược chiều, xe trong bãi**                         | Vẫn gán. Lớp không phụ thuộc xe có chạy hay không                                                                   |
+| **Xe cắt ở mép ảnh**                                                | Gán nếu còn nhận ra lớp. Mảnh nhỏ không rõ thì bỏ                                                                   |
+| **Xe kéo rơ-moóc**                                                  | Box chỉ ôm xe kéo. Rơ-moóc không gán, kể cả khi nó to hơn xe                                                        |
+| **Rơ-moóc che xe kéo** (nhìn từ sau chỉ thấy khung lưới, thùng kéo) | Không gán rơ-moóc. Chỉ gán xe kéo nếu thấy đủ để nhận ra lớp                                                        |
+| **Xe được chở trên xe khác**                                        | Chỉ gán xe chở (`truck`)                                                                                            |
+| **Pickup hay truck?**                                               | Thùng thấp chuẩn của pickup, kể cả có giá → `car`. Thùng chuyên dụng, hộp dụng cụ cao, thùng kín lắp thêm → `truck` |
+| **Van**                                                             | Có kính dọc thân hoặc kiểu gia đình → `car`. Thân kín chở hàng → `truck`. Chỉ thấy đuôi, không rõ → `car`           |
+| **Xe buýt, xe shuttle cỡ lớn**                                      | Bỏ. Không đổi thành `truck`                                                                                         |
+| **Xe quá xa**                                                       | Chỉ xét chiều cao ≥ 16 px. Đạt ngưỡng nhưng chỉ là chấm tối không rõ hình xe → bỏ                                   |
+| **Ngược sáng, bóng râm đậm**                                        | Phóng to. Gán nếu thấy rõ hình dạng hoặc cặp đèn hậu đủ để biết là xe                                               |
+| **Ảnh phản chiếu trên kính lái** (hình mờ giữa phía dưới ảnh)       | Bỏ                                                                                                                  |
+| **Bóng phản chiếu trên capo hoặc cửa kính**                         | Bỏ                                                                                                                  |
+| **Người sau cột, sau xe**                                           | Gán phần thấy nếu thấy được thân người, không chỉ một bàn chân                                                      |
+| **Nhóm người đi sát nhau**                                          | Mỗi người một box nếu tách được. Box được phép chồng nhau                                                           |
+| **Người đứng cạnh xe đạp**                                          | Đứng hoặc dắt → `pedestrian`. Đang ngồi trên yên → bỏ                                                               |
+| **Người mang đồ, balo, dù**                                         | Box ôm người và đồ mang sát người. Dù che đầu thì không kéo box theo mép dù                                         |
+| **Ảnh không có vật nào**                                            | Không vẽ gì, vẫn đánh dấu **Đã duyệt**                                                                              |
+| **Ảnh gần như giống nhau** (xe đứng chờ đèn đỏ)                     | Gán đầy đủ và **nhất quán** giữa các ảnh                                                                            |
 
 Với trường hợp ngoài bảng, ghi ID ảnh và quyết định vào mục **Quy ước tôi tự thêm khi gán nhãn** trong [báo cáo](../REPORT.md). Áp dụng cùng cách cho các ảnh tương tự.
 
